@@ -1,8 +1,9 @@
-Tutorials
----------
+Legacy Tutorials and Demos
+--------------------------
 
-All tutorials are automatically created by Jupyter Notebooks.
-You can open the notebooks directly to play around with the code examples.
+This is the legacy suite of tutorials and demos for *lbmpy*.
+For an introduction to the latest generation of lbmpy's APIs, please refer to
+`The pycodegen Tutorial <https://pycodegen.walberla.net/tutorial/>`_ instead.
 
 =================
 Basics

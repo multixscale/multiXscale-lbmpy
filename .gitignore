@@ -24,6 +24,9 @@ doc/bibtex.json
 test-report
 report.xml
 
+*/build
+**/.mypy_cache
+
 # macOS
 **/.DS_Store
 *.uuid

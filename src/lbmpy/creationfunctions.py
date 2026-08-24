@@ -129,7 +129,7 @@ class LBMConfig:
     set to unity.
 
     If neither `relaxation_rate` nor `relaxation_rates` is specified, the behaviour is as if 
-    `relaxation_rate=sp.Symbol('omega')` was set.
+    ``relaxation_rate=sp.Symbol('omega')`` was set.
     """
     compressible: bool = False
     """
