@@ -71,8 +71,8 @@ def editable_install(session: nox.Session, opts: Sequence[str] = ()):
     session.install("-e", f".{opts_str}")
 
 
-def install_pystencils_master(session: nox.Session):
-    session.install("git+https://i10git.cs.fau.de/pycodegen/pystencils.git@master")
+def install_pystencils_git(session: nox.Session, *, revision="master"):
+    session.install(f"git+https://gitos.rrze.fau.de/cs10/pycodegen/pystencils.git@{revision}")
 
 
 def install_sympy_master(session: nox.Session):
@@ -90,7 +90,9 @@ def lint(session: nox.Session):
 @nox.session(python="3.10", tags=["qa", "code-quality"])
 def typecheck(session: nox.Session):
     """Run MyPy for static type checking"""
-    install_pystencils_master(session)
+    
+    install_pystencils_git(session)
+
     editable_install(session)
     session.install("mypy")
     session.run("mypy", "src/lbmpy")
@@ -101,9 +103,11 @@ def typecheck(session: nox.Session):
 def testsuite(session: nox.Session, platform: str):
     if platform == "cupy":
         install_cupy(session, "14.0", skip_if_no_cuda=True)
-    install_pystencils_master(session)
+
+    install_pystencils_git(session)
+
     editable_install(session, ["alltrafos", "use_cython", "interactive", "tests"])
-    
+
     num_cores = os.cpu_count()
 
     session.run(
@@ -139,10 +143,34 @@ def quicktest(session: nox.Session):
     )
     args = parser.parse_args(session.posargs)
 
-    install_pystencils_master(session)
+    install_pystencils_git(session)
     editable_install(session)
 
     if args.sympy_master:
         install_sympy_master(session)
 
     session.run("python", "quicktest.py")
+
+
+@nox.session(python=["3.10"], tags=["docs"])
+def docs(session: nox.Session):
+    """Build the documentation pages"""
+    check_external_doc_dependencies(session)
+    install_cupy(session, "14.0")
+
+    install_pystencils_git(session)
+
+    editable_install(session, ["doc", "interactive"])
+
+    env = {}
+
+    session_args = session.posargs
+    if "--fail-on-warnings" in session_args:
+        env["SPHINXOPTS"] = "-W --keep-going"
+
+    session.chdir("doc")
+
+    if "--clean" in session_args:
+        session.run("make", "clean", external=True)
+
+    session.run("make", "html", external=True, env=env)

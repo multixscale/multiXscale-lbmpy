@@ -512,9 +512,9 @@ class WallFunctionBounce(LbBoundary):
                             support the instantaneous velocity (discouraged), the mean velocity or a filtered velocity.
                             If the mean or the filtered velocity is chosen, the velocity values are calculated and
                             updated in-place in the index array. However, an initialisation routine must be provided via
-                            the argument `reference_velocity_callback`.
+                            the argument ``reference_velocity_callback``.
                             The filtered velocity is based on an exponential smoothing for a specific filter width,
-                            which must be provided via the argument `filter_width`.
+                            which must be provided via the argument ``filter_width``.
         filter_width: Filter width for the exponential smoothing. Must be provided when choosing the filtered velocity
                       as reference velocity.
         sampling_shift: Optional sampling shift for the velocity sampling. Can be provided as symbolic variable or

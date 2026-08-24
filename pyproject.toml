@@ -53,8 +53,8 @@ use_cython = ["Cython", "setuptools; python_version >= '3.12'"]
 dev = ["flake8", "mypy", "black"]
 doc = [
     'sphinx',
-    'sphinx_rtd_theme',
-    'nbsphinx',
+    'sphinx_book_theme',
+    'myst-nb',
     'sphinxcontrib-bibtex',
     'sphinx_autodoc_typehints',
     'pandoc',
