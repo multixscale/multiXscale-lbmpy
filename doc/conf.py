@@ -46,6 +46,7 @@ exclude_patterns = ["_build", "build", "Thumbs.db", ".DS_Store", "**.ipynb_check
 default_role = "any"
 pygments_style = "sphinx"
 todo_include_todos = False
+suppress_warnings = ["sphinx_autodoc_typehints.forward_reference"]
 
 # -- Options for MyST / MyST-NB ----------------------------------------------
 

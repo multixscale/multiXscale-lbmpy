@@ -12,9 +12,6 @@ stages:
   - "Code Quality"
   - "Unit Tests"
   - "Reporting"
-  - "Prerelease-Tests"
-  - integration
-  - nightly
   - docs
   - deploy
 
@@ -28,9 +25,6 @@ variables:
   stage: "Code Quality"
   image: ${CONTAINER_REGISTRY}/nox:alpine
   needs: []
-  except:
-    variables:
-      - $ENABLE_NIGHTLY_BUILDS
   tags:
     - docker
 
@@ -63,11 +57,11 @@ typecheck:
     reports:
       junit: report.xml
 
-testsuite-cuda-py3.10:
+testsuite-cuda-py3.12:
   extends: .testsuite-base
   image: ${CONTAINER_REGISTRY}/nox:ubuntu24.04-cuda12.9
   script:
-    - nox -s "testsuite-3.10(cupy)"
+    - nox -s "testsuite-3.12(cupy)"
   tags:
     - docker
     - cuda
@@ -75,11 +69,11 @@ testsuite-cuda-py3.10:
     - AVX
 
 
-testsuite-cpu-py3.13:
+testsuite-cpu-py3.14:
   extends: .testsuite-base
-  image: ${CONTAINER_REGISTRY}/nox:alpine
+  image: ${CONTAINER_REGISTRY}/nox:ubuntu24.04
   script:
-    - nox -s "testsuite-3.13(cpu)"
+    - nox -s "testsuite-3.14(cpu)"
   tags:
     - docker
     - AVX

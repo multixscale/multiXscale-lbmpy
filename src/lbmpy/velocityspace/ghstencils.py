@@ -74,7 +74,7 @@ class D2V37(GaussHermiteQuadratureStencil):
     """
 
     orderings = dict(walberla=tuple(range(37)))
-    _theta0 = sp.S(f"{(1/1.19697977039307435897239)**2}")
+    _theta0 = sp.S(f"{(1 / 1.19697977039307435897239)**2}")
     energy_based_weights = {
         0: sp.S(0.23315066913235250228650),
         1: sp.S(0.10730609154221900241246),

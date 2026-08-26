@@ -79,7 +79,7 @@ def install_sympy_master(session: nox.Session):
     session.install("--upgrade", "git+https://github.com/sympy/sympy.git@master")
 
 
-@nox.session(python="3.10", tags=["qa", "code-quality"])
+@nox.session(python="3.12", tags=["qa", "code-quality"])
 def lint(session: nox.Session):
     """Lint code using flake8"""
 
@@ -87,7 +87,7 @@ def lint(session: nox.Session):
     session.run("flake8", "src/lbmpy")
 
 
-@nox.session(python="3.10", tags=["qa", "code-quality"])
+@nox.session(python="3.12", tags=["qa", "code-quality"])
 def typecheck(session: nox.Session):
     """Run MyPy for static type checking"""
     
@@ -98,7 +98,7 @@ def typecheck(session: nox.Session):
     session.run("mypy", "src/lbmpy")
 
 
-@nox.session(python=["3.10", "3.11", "3.12", "3.13"])
+@nox.session(python=["3.12", "3.13", "3.14"])
 @nox.parametrize("platform", ["cpu", "cupy"], ids=["cpu", "cupy"])
 def testsuite(session: nox.Session, platform: str):
     if platform == "cupy":
@@ -152,7 +152,7 @@ def quicktest(session: nox.Session):
     session.run("python", "quicktest.py")
 
 
-@nox.session(python=["3.10"], tags=["docs"])
+@nox.session(python=["3.12"], tags=["docs"])
 def docs(session: nox.Session):
     """Build the documentation pages"""
     check_external_doc_dependencies(session)
