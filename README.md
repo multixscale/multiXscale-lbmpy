@@ -2,14 +2,14 @@ lbmpy
 =====
 
 > [!note]
-> This is lbmpy 2.0, the latest incarnation of lbmpy based on [pystencils 2.0](https://i10git.cs.fau.de/pycodegen/pystencils).
-> The legacy package lbmpy 1.4 has moved to the branch [lbmpy/v1.x](https://i10git.cs.fau.de/pycodegen/lbmpy/-/tree/v1.x)
+> This is lbmpy 2.0, the latest incarnation of lbmpy based on [pystencils 2.0](https://gitos.rrze.fau.de/cs10/pycodegen/pystencils).
+> The legacy package lbmpy 1.4 has moved to the branch [lbmpy/v1.x](https://gitos.rrze.fau.de/cs10/pycodegen/lbmpy/-/tree/v1.x)
 > and only receives basic maintenance.
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/mabau/lbmpy/master?filepath=doc%2Fnotebooks)
-[![Docs](https://img.shields.io/badge/read-the_docs-brightgreen.svg)](http://pycodegen.pages.i10git.cs.fau.de/lbmpy)
-[![pipeline status](https://i10git.cs.fau.de/pycodegen/lbmpy/badges/master/pipeline.svg)](https://i10git.cs.fau.de/pycodegen/lbmpy/commits/master)
-[![coverage report](https://i10git.cs.fau.de/pycodegen/lbmpy/badges/master/coverage.svg)](http://pycodegen.pages.i10git.cs.fau.de/lbmpy/coverage_report)
+[![Docs](https://img.shields.io/badge/read-the_docs-brightgreen.svg)](http://pycodegen.walberla.net)
+[![pipeline status](https://gitos.rrze.fau.de/cs10/pycodegen/lbmpy/badges/master/pipeline.svg)](https://gitos.rrze.fau.de/cs10/pycodegen/lbmpy/commits/master)
+[![coverage report](https://gitos.rrze.fau.de/cs10/pycodegen/lbmpy/badges/master/coverage.svg)](http://cs10.gp.rrze.fau.de/pycodegen/lbmpy/coverage_report)
 
 
 Run fast fluid simulations based on the lattice Boltzmann method in Python on CPUs and GPUs.
@@ -59,16 +59,16 @@ pip install lbmpy[interactive,gpu,doc]
 Documentation
 -------------
 
-Read the docs [here](http://pycodegen.pages.i10git.cs.fau.de/lbmpy) and
-check out the Jupyter notebooks in `doc/notebooks`. 
+ - [User Manual](https://cs10.gp.rrze.fau.de/pycodegen/lbmpy)
+ - [The pycodegen Tutorial](https://pycodegen.walberla.net/tutorial)
 
 Contributing
 -------
 To see how to open issues, submit bug reports, create feature requests or submit your additions to lbmpy please refer to
-[contribution documentation](https://i10git.cs.fau.de/pycodegen/pystencils/-/blob/master/CONTRIBUTING.md) of pystencils since lbmpy is heavily build on pystencils.
+[contribution documentation](https://gitos.rrze.fau.de/cs10/pycodegen/pystencils/-/blob/master/CONTRIBUTING.md) of pystencils since lbmpy is heavily build on pystencils.
 
 
-Many thanks go to the [contributors](https://i10git.cs.fau.de/pycodegen/lbmpy/-/blob/master/AUTHORS.txt) of lbmpy.
+Many thanks go to the [contributors](https://gitos.rrze.fau.de/cs10/pycodegen/lbmpy/-/blob/master/AUTHORS.txt) of lbmpy.
 
 
 ### Please cite us
