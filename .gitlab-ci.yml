@@ -128,7 +128,7 @@ pages:
   stage: deploy
   pages: true
   rules:
-    - if: '$CI_PIPELINE_SOURCE != "schedule" && $CI_PROJECT_PATH == "pycodegen/lbmpy" && $CI_COMMIT_BRANCH == "master"'
+    - if: '$CI_PROJECT_PATH == "cs10/pycodegen/lbmpy" && $CI_COMMIT_BRANCH == "master"'
   needs: ["coverage-report", "build-documentation"]
   script:
     - mv doc/build/html public
