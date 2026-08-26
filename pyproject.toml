@@ -30,9 +30,9 @@ classifiers = [
 ]
 
 [project.urls]
-"Bug Tracker" = "https://i10git.cs.fau.de/pycodegen/lbmpy/-/issues"
-"Documentation" = "https://pycodegen.pages.i10git.cs.fau.de/lbmpy/"
-"Source Code" = "https://i10git.cs.fau.de/pycodegen/lbmpy"
+"Bug Tracker" = "https://gitos.rrze.fau.de/cs10/pycodegen/lbmpy/-/issues"
+"Documentation" = "https://pycodegen.walberla.net"
+"Source Code" = "https://gtitos.rrze.fau.de/cs10/pycodegen/lbmpy"
 
 [project.optional-dependencies]
 gpu = ['cupy']

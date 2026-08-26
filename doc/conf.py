@@ -74,7 +74,7 @@ intersphinx_mapping = {
     "numpy": ("https://docs.scipy.org/doc/numpy/", None),
     "matplotlib": ("https://matplotlib.org/", None),
     "sympy": ("https://docs.sympy.org/latest/", None),
-    "pystencils": ("https://pycodegen.pages.i10git.cs.fau.de/pystencils/", None),
+    "pystencils": ("https://cs10.gp.rrze.fau.de/pycodegen/pystencils/", None),
 }
 
 autodoc_member_order = "bysource"

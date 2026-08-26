@@ -232,7 +232,7 @@ class NoSlipLinearBouzidi(LbBoundary):
 class QuadraticBounceBack(LbBoundary):
     """
     Second order accurate bounce back boundary condition. Implementation details are provided in a demo notebook here:
-    https://pycodegen.pages.i10git.cs.fau.de/lbmpy/notebooks/demo_interpolation_boundary_conditions.html
+    https://cs10.gp.rrze.fau.de/pycodegen/lbmpy/notebooks/demo_interpolation_boundary_conditions.html
 
     Args:
         relaxation_rate: relaxation rate to realise a BGK scheme for recovering the pre collision PDF value.
@@ -835,7 +835,7 @@ class UBB(LbBoundary):
     @property
     def additional_data_init_callback(self):
         """Initialise additional data of the boundary. For an example see
-            `tutorial 02 <https://pycodegen.pages.i10git.cs.fau.de/lbmpy/notebooks/02_tutorial_boundary_setup.html>`_
+            `tutorial 02 <https://cs10.gp.rrze.fau.de/pycodegen/lbmpy/notebooks/02_tutorial_boundary_setup.html>`_
             or lbmpy.geometry.add_pipe_inflow_boundary"""
         if callable(self._velocity):
             return self._velocity
@@ -1220,7 +1220,7 @@ class DiffusionDirichlet(LbBoundary):
     @property
     def additional_data_init_callback(self):
         """Initialise additional data of the boundary. For an example see
-            `tutorial 02 <https://pycodegen.pages.i10git.cs.fau.de/lbmpy/notebooks/02_tutorial_boundary_setup.html>`_
+            `tutorial 02 <https://cs10.gp.rrze.fau.de/pycodegen/lbmpy/notebooks/02_tutorial_boundary_setup.html>`_
             or lbmpy.geometry.add_pipe_inflow_boundary"""
         if self.concentration_is_callable:
             return self.concentration
