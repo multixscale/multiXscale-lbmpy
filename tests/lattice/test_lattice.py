@@ -127,7 +127,7 @@ def test_streaming(stencil):
 
     set_islice = (slice(2, -2),) * stencil.D
 
-    @ps.flow.operator(iteration_slice=set_islice)
+    @ps.flow.operator(ispace=P.cells[set_islice])
     def set_initial(_eq):
         _eq.store[f.post(...)] = range(1, stencil.Q + 1)
 

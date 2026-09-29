@@ -15,7 +15,6 @@ from pystencils.grids.protocols import (
     IterationLimits,
     CreateNdArray,
     ViewNdArray,
-    TArray,
     IFieldAccess,
 )
 from pystencils.grids.patch import PatchGrid
@@ -434,7 +433,7 @@ class Lattice(
 
     #   ViewNdArray
 
-    def view_ndarray(self, arr: TArray) -> TArray:
+    def view_ndarray[TArray](self, arr: TArray) -> TArray:
         idx = (slice(0, -1),) * self._stencil.D + (slice(0, None),)
         return arr[idx]  # type: ignore
 

@@ -113,11 +113,11 @@ def test_force_driven_channel(stencil):
 
     xy_slice = (slice(None, None),) * (stencil.D - 1)
 
-    @ps.flow.operator(iteration_slice=xy_slice + (0,))
+    @ps.flow.operator(ispace=Ω.cells[xy_slice + (0,)])
     def noslip_bottom():
         return ps.flow.subgraph(GridAlignedHBB(f, (0,) * (stencil.D - 1) + (-1,)))
 
-    @ps.flow.operator(iteration_slice=xy_slice + (-1,))
+    @ps.flow.operator(ispace=Ω.cells[xy_slice + (-1,)])
     def noslip_top():
         return ps.flow.subgraph(GridAlignedHBB(f, (0,) * (stencil.D - 1) + (1,)))
 
