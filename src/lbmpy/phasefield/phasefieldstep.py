@@ -9,10 +9,10 @@ from lbmpy.phasefield.analytical import (
 from lbmpy.phasefield.cahn_hilliard_lbm import cahn_hilliard_lb_method
 from lbmpy.phasefield.kerneleqs import (
     CahnHilliardFDStep, force_kernel_using_pressure_tensor, mu_kernel, pressure_tensor_kernel)
-from pystencils import create_data_handling, create_kernel
+from pystencils import create_data_handling, create_kernel, CreateKernelConfig
 from pystencils.boundaries.boundaryhandling import FlagInterface
 from pystencils.boundaries.inkernel import add_neumann_boundary
-from pystencils.enums import Target
+from pystencils import Target
 from pystencils.simp import sympy_cse_on_assignment_list
 from pystencils.slicing import SlicedGetter, make_slice
 
@@ -96,6 +96,9 @@ class PhaseFieldStep:
             def apply_neumann_boundaries(eqs):
                 return eqs
 
+        gen_config = CreateKernelConfig(target=target)
+        gen_config.cpu.openmp.enable = openmp
+
         # μ and pressure tensor update
         self.phi_sync = data_handling.synchronization_function([self.phi_field_name], target=target)
         self.mu_eqs = mu_kernel(F, phi, self.phi_field, self.mu_field, dx)
@@ -106,7 +109,7 @@ class PhaseFieldStep:
         mu_and_pressure_tensor_eqs = self.mu_eqs + self.pressure_tensor_eqs
         mu_and_pressure_tensor_eqs = apply_neumann_boundaries(mu_and_pressure_tensor_eqs)
         self.mu_and_pressure_tensor_kernel = create_kernel(sympy_cse_on_assignment_list(mu_and_pressure_tensor_eqs),
-                                                           target=target, cpu_openmp=openmp).compile()
+                                                           config=gen_config).compile()
 
         # F Kernel
         extra_force = sp.Matrix([0] * self.data_handling.dim)
@@ -116,7 +119,7 @@ class PhaseFieldStep:
         self.force_eqs = force_kernel_using_pressure_tensor(self.force_field, self.pressure_tensor_field, dx=dx,
                                                             extra_force=extra_force, discretization=discretization)
         self.force_from_pressure_tensor_kernel = create_kernel(apply_neumann_boundaries(self.force_eqs),
-                                                               target=target, cpu_openmp=openmp).compile()
+                                                               config=gen_config).compile()
         self.pressure_tensor_sync = data_handling.synchronization_function([self.pressure_tensor_field_name],
                                                                            target=target)
 

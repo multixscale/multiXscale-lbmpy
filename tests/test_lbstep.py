@@ -34,8 +34,10 @@ def test_data_handling_3d():
             if parallel and gpu and not hasattr(wLB, 'cuda'):
                 continue
             print(f"Testing parallel: {parallel}\tgpu: {gpu}")
-            config = CreateKernelConfig(target=Target.GPU if gpu else Target.CPU,
-                                        gpu_indexing_params=MappingProxyType({'block_size': (8, 4, 2)}))
+            config = CreateKernelConfig(target=Target.GPU if gpu else Target.CPU)
+            if gpu:
+                config.gpu.default_block_size = (8, 4, 2)
+            
             if parallel:
                 from pystencils.datahandling import ParallelDataHandling
                 blocks = wLB.createUniformBlockGrid(blocks=(2, 3, 4), cellsPerBlock=(5, 5, 5),
@@ -60,8 +62,11 @@ def test_data_handling_2d():
                 continue
 
             print(f"Testing parallel: {parallel}\tgpu: {gpu}")
-            config = CreateKernelConfig(target=Target.GPU if gpu else Target.CPU,
-                                        gpu_indexing_params=MappingProxyType({'block_size': (8, 4, 2)}))
+            config = CreateKernelConfig(target=Target.GPU if gpu else Target.CPU)
+
+            if gpu:
+                config.gpu.default_block_size = (8, 4, 2)
+
             if parallel:
                 from pystencils.datahandling import ParallelDataHandling
                 blocks = wLB.createUniformBlockGrid(blocks=(2, 3, 1), cellsPerBlock=(5, 5, 1),

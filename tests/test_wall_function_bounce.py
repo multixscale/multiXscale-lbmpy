@@ -62,7 +62,7 @@ def test_wfb(stencil, wfb_type):
     init = pdf_initialization_assignments(lb_step_wfb.method, 1.0, (0.025, 0, 0),
                                           lb_step_wfb.data_handling.fields[lb_step_wfb._pdf_arr_name].center_vector)
 
-    config = ps.CreateKernelConfig(target=lb_step_wfb.data_handling.default_target, cpu_openmp=False)
+    config = ps.CreateKernelConfig(target=lb_step_wfb.data_handling.default_target)
     ast_init = ps.create_kernel(init, config=config)
     kernel_init = ast_init.compile()
 

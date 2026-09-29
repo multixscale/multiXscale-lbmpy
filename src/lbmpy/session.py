@@ -2,7 +2,6 @@ import numpy as np
 import sympy as sp
 
 import pystencils as ps
-from pystencils import make_slice, show_code
 from pystencils.jupyter import *
 from lbmpy.advanced_streaming import *
 from lbmpy.boundaries import *

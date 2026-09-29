@@ -3,9 +3,7 @@
 import pytest
 import pystencils as ps
 
-from pystencils import get_code_str
-
-from pystencils.enums import Target
+from pystencils import Target
 
 from lbmpy.creationfunctions import *
 from lbmpy.forcemodels import Guo 
@@ -143,7 +141,7 @@ def get_fluctuating_lb(
         {"density": rho, "velocity": u, "moment2": pressure_field},
     )
 
-    config = ps.CreateKernelConfig(cpu_openmp=False, target=dh.default_target)
+    config = ps.CreateKernelConfig(target=dh.default_target)
 
     # Compile kernels
     stream_kernel = ps.create_kernel(stream, config=config).compile()
@@ -381,5 +379,3 @@ def test_vectorization(data_type):
     
     ast = ps.create_kernel(collision, config=config)
     ast.compile()
-    code = get_code_str(ast)
-    print(code)

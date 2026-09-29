@@ -45,10 +45,11 @@ def test_force_driven_channel_short(scenario):
     lbm_opt = LBMOptimisation(field_layout=field_layout)
 
     # Different methods
-    if block_size is not False:
-        config = CreateKernelConfig(gpu_indexing_params={'block_size': block_size})
+    config = CreateKernelConfig()
+
+    if block_size is not False:    
+        config.gpu.default_block_size = block_size
     else:
-        config = CreateKernelConfig()
         config.gpu.indexing_scheme = "blockwise4d"
 
     run_equivalence_test(domain_size=ds, lbm_config=lbm_config, lbm_opt=lbm_opt, base_config=config)

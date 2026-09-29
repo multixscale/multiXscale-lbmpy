@@ -8,7 +8,7 @@ from lbmpy.phasefield.analytical import (
     pressure_tensor_from_free_energy, substitute_laplacian_by_sum, symbolic_order_parameters,
     symmetric_symbolic_surface_tension)
 from pystencils.fd import evaluate_diffs, expand_diff_full
-from pystencils.enums import Target
+from pystencils import Target
 
 from lbmpy.phasefield.experiments2D import liquid_lens_setup
 from lbmpy.phasefield.contact_angle_circle_fitting import liquid_lens_neumann_angles

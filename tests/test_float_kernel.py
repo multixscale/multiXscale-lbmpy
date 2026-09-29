@@ -19,7 +19,7 @@ def test_creation(double_precision, method_enum):
         default_dtype="float64" if double_precision else "float32"
     )
     func = create_lb_function(lbm_config=lbm_config, config=config)
-    code = ps.get_code_str(func)
+    code = func.code
 
     if double_precision:
         assert "float" not in code
@@ -47,7 +47,7 @@ def test_scenario(method_enum, numeric_type):
 
     sc = create_lid_driven_cavity((16, 16, 8), lbm_config=lbm_config, config=config)
     sc.run(1)
-    code = ps.get_code_str(sc.ast)
+    code = sc.ast.get_c_code()
 
     if numeric_type == "float64":
         assert "float" not in code

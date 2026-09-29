@@ -56,7 +56,7 @@ def poiseuille_channel(target, stencil_name, **kwargs):
     update = create_lb_update_rule(lbm_config=lbm_config, lbm_optimisation=lbm_opt)
     method = update.method
 
-    config = CreateKernelConfig(cpu_openmp=False, target=dh.default_target)
+    config = CreateKernelConfig(target=dh.default_target)
     stream_collide = ps.create_kernel(update, config=config).compile()
 
     lbbh = LatticeBoltzmannBoundaryHandling(method, dh, src.name, target=dh.default_target)
