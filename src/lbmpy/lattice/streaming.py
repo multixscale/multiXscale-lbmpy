@@ -3,7 +3,7 @@ import sympy as sp
 
 from pystencils.sympyextensions.integer_functions import int_rem
 from pystencils.stencil import offset_to_direction_string
-from pystencils.grids import PatchData
+from pystencils.grids import PatchData, PatchSlice
 
 from .lattice import Lattice
 
@@ -50,7 +50,7 @@ class Advance:
 
 class PeriodicStream:
     """Apply periodic boundary conditions as an extension to the streaming step.
-    
+
     **Usage:** Apply to a `PatchData <pystencils.grids.patch_data.PatchData>` container holding
     the respective lattice data, directly after the `Advance` operation:
 
@@ -103,6 +103,7 @@ class PeriodicStream:
         ctrs = ps.DEFAULTS.spatial_counters[:dim]
         this_cell = ctrs
         limits = f.get_iteration_limits().bounds
+        grid = f.grid
 
         def swap_direction(_eq, velocity, neighbor_image):
             q = stencil.index(velocity)
@@ -111,9 +112,9 @@ class PeriodicStream:
             _eq.store[f.at[neighbor_image](q, t=f.t)] = f.post_at[this_cell](
                 q, t=f.t - 1
             )
-            _eq.store[f.at[this_cell](q_inverse, t=f.t)] = f.post_at[
-                neighbor_image
-            ](q_inverse, t=f.t - 1)
+            _eq.store[f.at[this_cell](q_inverse, t=f.t)] = f.post_at[neighbor_image](
+                q_inverse, t=f.t - 1
+            )
 
         handlers = []
 
@@ -164,9 +165,11 @@ class PeriodicStream:
 
             x_corners = [ci for ci in corners if ci[0] > 0] if dim > 2 else []
 
-            x_slice = (slice(-1, None),) + (slice(0, None),) * (dim - 1)
+            x_slice = PatchSlice(
+                grid, (slice(-1, None),) + (slice(0, None),) * (dim - 1)
+            )
 
-            @ps.flow.operator(config=self._config, iteration_slice=x_slice)
+            @ps.flow.operator(config=self._config, ispace=x_slice)
             def handle_x_periodicity():
                 return tuple(
                     direction_handler(0, ci, (False, True, True))
@@ -184,14 +187,16 @@ class PeriodicStream:
 
             y_corners = [ci for ci in corners if ci[1] > 0] if dim > 2 else []
 
-            y_slice = (
-                slice(0, None),
-                slice(-1, None),
-            ) + (
-                slice(0, None),
-            ) * (dim - 2)
+            y_slice = PatchSlice(
+                grid,
+                (
+                    slice(0, None),
+                    slice(-1, None),
+                )
+                + (slice(0, None),) * (dim - 2),
+            )
 
-            @ps.flow.operator(config=self._config, iteration_slice=y_slice)
+            @ps.flow.operator(config=self._config, ispace=y_slice)
             def handle_y_periodicity():
                 return tuple(
                     [
@@ -211,13 +216,16 @@ class PeriodicStream:
             z_edges = [ci for ci in edges if ci[2] > 0 and (ci[0] != 0 or ci[1] != 0)]
             z_corners = [ci for ci in corners if ci[2] > 0]
 
-            z_slice = (
-                slice(0, None),
-                slice(0, None),
-                slice(-1, None),
+            z_slice = PatchSlice(
+                grid,
+                (
+                    slice(0, None),
+                    slice(0, None),
+                    slice(-1, None),
+                ),
             )
 
-            @ps.flow.operator(config=self._config, iteration_slice=z_slice)
+            @ps.flow.operator(config=self._config, ispace=z_slice)
             def handle_z_periodicity():
                 return tuple(
                     direction_handler(2, ci, (False, False, False))
