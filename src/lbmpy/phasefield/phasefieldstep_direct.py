@@ -7,7 +7,7 @@ from lbmpy.phasefield.analytical import force_from_phi_and_mu
 from lbmpy.phasefield.cahn_hilliard_lbm import cahn_hilliard_lb_method
 from lbmpy.phasefield.kerneleqs import mu_kernel
 from lbmpy.stencils import LBStencil
-from pystencils import Assignment, create_data_handling, create_kernel, Target
+from pystencils import Assignment, create_data_handling, create_kernel, Target, CreateKernelConfig
 from pystencils.fd import discretize_spatial
 from pystencils.fd.spatial import fd_stencils_forth_order_isotropic
 from pystencils.simp import sympy_cse_on_assignment_list
@@ -42,10 +42,12 @@ class PhaseFieldStepDirect:
         self.free_energy = free_energy
 
         # Data Handling
-        kernel_parameters = {'cpu_openmp': openmp, 'target': target, 'ghost_layers': 2}
+        gen_config = CreateKernelConfig(target=target, ghost_layers=2)
+        gen_config.cpu.openmp.enable = openmp
+
         gpu = target == Target.GPU
         phi_size = len(order_parameters)
-        gl = kernel_parameters['ghost_layers']
+        gl = gen_config.ghost_layers
         self.phi_field = dh.add_array(f'{name}_phi', values_per_cell=phi_size, gpu=gpu, latex_name='φ',
                                       ghost_layers=gl)
         self.mu_field = dh.add_array(f"{name}_mu", values_per_cell=phi_size, gpu=gpu, latex_name="μ",
@@ -73,13 +75,13 @@ class PhaseFieldStepDirect:
         mu_assignments = mu_kernel(self.free_energy, order_parameters, self.phi_field, self.mu_field)
         mu_assignments = [Assignment(a.lhs, a.rhs.doit()) for a in mu_assignments]
         mu_assignments = sympy_cse_on_assignment_list(mu_assignments)
-        self.mu_kernel = create_kernel(mu_assignments, **kernel_parameters).compile()
+        self.mu_kernel = create_kernel(mu_assignments, config=gen_config).compile()
 
         force_rhs = force_from_phi_and_mu(self.phi_field.center_vector, dim=dh.dim, mu=self.mu_field.center_vector)
         force_rhs = [discretize_spatial(e, dx=1, stencil=fd_stencils_forth_order_isotropic) for e in force_rhs]
         force_assignments = [Assignment(lhs, rhs)
                              for lhs, rhs in zip(self.force_field.center_vector, force_rhs)]
-        self.force_kernel = create_kernel(force_assignments, **kernel_parameters).compile()
+        self.force_kernel = create_kernel(force_assignments, config=gen_config).compile()
 
         self.ch_lb_kernels = []
         for i, (src, dst) in enumerate(self.ch_pdfs):
@@ -110,13 +112,13 @@ class PhaseFieldStepDirect:
                                                          density=self.phi_field.center_vector[i],
                                                          velocity=self.vel_field.center_vector,
                                                          pdfs=self.ch_pdfs[i][0].center_vector)
-            init_kernel = create_kernel(init_assign, **kernel_parameters).compile()
+            init_kernel = create_kernel(init_assign, config=gen_config).compile()
             self.init_kernels.append(init_kernel)
 
         init_assign = pdf_initialization_assignments(lb_method=self.hydro_lb_kernel.method, density=1,
                                                      velocity=self.vel_field.center_vector,
                                                      pdfs=self.hydro_pdfs[0].center_vector)
-        self.init_kernels.append(create_kernel(init_assign, **kernel_parameters).compile())
+        self.init_kernels.append(create_kernel(init_assign, config=gen_config).compile())
 
         # Sync functions
         self.phi_sync = dh.synchronization_function([self.phi_field.name])

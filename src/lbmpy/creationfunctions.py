@@ -913,8 +913,7 @@ def create_psm_update_rule(lbm_config, lbm_optimisation):
 # ----------------------------------------------------------------------------------------------------------------------
 def update_with_default_parameters(params, opt_params=None, lbm_config=None, lbm_optimisation=None, config=None):
     # Fix CreateKernelConfig params
-    pystencils_config_params = ['target', 'backend', 'cpu_openmp', 'double_precision', 'gpu_indexing',
-                                'gpu_indexing_params', 'cpu_vectorize_info']
+    pystencils_config_params = ['target', 'double_precision']
     if opt_params is not None:
         config_params = {k: v for k, v in opt_params.items() if k in pystencils_config_params}
     else:

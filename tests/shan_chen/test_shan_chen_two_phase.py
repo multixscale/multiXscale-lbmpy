@@ -46,7 +46,7 @@ def test_shan_chen_two_phase():
 
     stream = create_stream_pull_with_output_kernel(collision.method, src, dst, {'density': ρ})
 
-    config = ps.CreateKernelConfig(target=dh.default_target, cpu_openmp=False)
+    config = ps.CreateKernelConfig(target=dh.default_target)
 
     stream_kernel = ps.create_kernel(stream, config=config).compile()
     collision_kernel = ps.create_kernel(collision, config=config).compile()

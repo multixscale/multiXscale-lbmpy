@@ -108,7 +108,8 @@ def test_diffusion():
                            weighted=True, kernel_type='stream_pull_collide')
 
     lbm_opt = LBMOptimisation(symbolic_field=pdfs, symbolic_temporary_field=pdfs_tmp)
-    config = ps.CreateKernelConfig(target=dh.default_target, cpu_openmp=True)
+    config = ps.CreateKernelConfig(target=dh.default_target)
+    config.cpu.openmp.enable = True
 
     method = create_lb_method(lbm_config=lbm_config)
     method.set_conserved_moments_relaxation_rate(omega)

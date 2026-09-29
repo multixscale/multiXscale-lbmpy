@@ -162,7 +162,8 @@ class LatticeBoltzmannBoundaryHandling(BoundaryHandling):
 
 def create_lattice_boltzmann_boundary_kernel(pdf_field, index_field, lb_method, boundary_functor,
                                              prev_timestep=Timestep.BOTH, streaming_pattern='pull',
-                                             target=Target.CPU, force_vector=None, **kernel_creation_args):
+                                             target=Target.CPU, force_vector=None, cpu_openmp=False,
+                                             **kernel_creation_args):
     indexing = BetweenTimestepsIndexing(
         pdf_field, lb_method.stencil, prev_timestep, streaming_pattern, np.int32, np.int32)
 
@@ -179,6 +180,7 @@ def create_lattice_boltzmann_boundary_kernel(pdf_field, index_field, lb_method, 
         skip_independence_check=True,
         **kernel_creation_args
     )
+    config.cpu.openmp.enable = cpu_openmp
 
     default_data_type: PsNumericType = config.get_option("default_dtype")
 

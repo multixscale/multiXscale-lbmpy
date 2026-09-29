@@ -99,7 +99,7 @@ def test_shear_flow(target, stencil_name, zero_centered):
     collision = create_lb_update_rule(lbm_config=lbm_config, lbm_optimisation=lbm_opt)
 
     stream = create_stream_pull_with_output_kernel(collision.method, src, dst, {'velocity': u})
-    config = ps.CreateKernelConfig(cpu_openmp=False, target=dh.default_target)
+    config = ps.CreateKernelConfig(target=dh.default_target)
 
     stream_kernel = ps.create_kernel(stream, config=config).compile()
     collision_kernel = ps.create_kernel(collision, config=config).compile()

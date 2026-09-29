@@ -1,8 +1,8 @@
 import pytest
 import numpy as np
 
-from pystencils import fields, CreateKernelConfig, Target, create_kernel, get_code_str, create_data_handling
-from lbmpy import LBMConfig, Stencil, Method, LBStencil, create_lb_method, create_lb_collision_rule, LBMOptimisation, \
+from pystencils import fields, CreateKernelConfig, Target, create_kernel, create_data_handling
+from lbmpy import LBMConfig, Stencil, Method, LBStencil, create_lb_collision_rule, LBMOptimisation, \
     create_lb_update_rule
 from lbmpy.partially_saturated_cells import PSMConfig
 
@@ -22,8 +22,7 @@ def test_psm_integration(stencil, method_enum):
 
     collision_rule = create_lb_collision_rule(lbm_config=lbm_config)
 
-    ast = create_kernel(collision_rule, config=config)
-    code_str = get_code_str(ast)
+    _ = create_kernel(collision_rule, config=config)
 
 
 def get_data_handling_for_psm(use_psm):

@@ -162,7 +162,7 @@ class LatticeBoltzmannStep:
             name=name + "_boundary_handling",
             flag_interface=flag_interface,
             target=target,
-            openmp=config.cpu_openmp,
+            openmp=config.cpu.openmp.get_option("enable"),
             default_dtype=field_dtype,
         )
 

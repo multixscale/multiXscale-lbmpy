@@ -43,7 +43,7 @@ def test_free_slip():
 
     init = pdf_initialization_assignments(method, 1.0, (0, 0, 0), src.center_vector)
 
-    config = ps.CreateKernelConfig(target=dh.default_target, cpu_openmp=False)
+    config = ps.CreateKernelConfig(target=dh.default_target)
     ast_init = ps.create_kernel(init, config=config)
     kernel_init = ast_init.compile()
 
