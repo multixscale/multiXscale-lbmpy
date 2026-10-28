@@ -16,7 +16,14 @@ class GaussHermiteQuadratureStencil(LBStencilBase):
         velocities: tuple[tuple[int, ...], ...],
         ordering: str,
         stencil_name: str,
+        **kwargs,
     ):
+        if "temperature" in kwargs:
+            import warnings
+
+            warnings.warn(
+                "GaussHermiteStencils do not accept 'temperature' as an argument"
+            )
         self._check_valid_stencil(velocities)
         self._check_valid_ordering(ordering)
 
@@ -48,7 +55,7 @@ class D2V17(GaussHermiteQuadratureStencil):
         9: sp.Rational(1, 162000) * (1445 - 101 * sp.sqrt(193)),
     }
 
-    def __init__(self, ordering: str = "walberla"):
+    def __init__(self, ordering: str = "walberla", **kwargs):
         # fmt: off
         velocities = (
             (0, 0),                              # energy level = 0
@@ -64,6 +71,7 @@ class D2V17(GaussHermiteQuadratureStencil):
             velocities=velocities,
             ordering=ordering,
             stencil_name="D2V17",
+            kwargs=kwargs,
         )
 
 
@@ -86,7 +94,7 @@ class D2V37(GaussHermiteQuadratureStencil):
         10: sp.S(0.00028341425299419821740),
     }
 
-    def __init__(self, ordering: str = "walberla"):
+    def __init__(self, ordering: str = "walberla", **kwargs):
         # fmt: off
         velocities = (
             (0, 0),                                # energy level = 0
@@ -106,4 +114,5 @@ class D2V37(GaussHermiteQuadratureStencil):
             velocities=velocities,
             ordering=ordering,
             stencil_name="D2V37",
+            kwargs=kwargs,
         )

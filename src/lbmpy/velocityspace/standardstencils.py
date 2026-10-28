@@ -84,8 +84,8 @@ class D2Q9(StandardStencil):
         # (Eq2.8) Singh et al. (2013), Communications in Computational Physics. 2013;13(3):603-613.
         self.energy_based_weights = {
             0: ((1 - theta) ** 2),
-            1: (sp.Rational(theta, 2) * (1 - theta)),
-            2: (sp.Rational(theta, 2) ** 2),
+            1: ((theta / sp.S(2)) * (1 - theta)),
+            2: ((theta / sp.S(2)) ** 2),
         }
         super().__init__(velocities, ordering, "D2Q9", theta)
 
@@ -116,7 +116,7 @@ class D3Q7(StandardStencil):
         # W(theta) derived by solving \sum w_i = 1, \sum w_i c_{i_alpha}^2 = \theta
         self.energy_based_weights = {
             0: (1 - 3 * theta),
-            1: sp.Rational(theta, 2),
+            1: (theta / sp.S(2)),
         }
         super().__init__(velocities, ordering, "D3Q7", theta)
 
@@ -168,9 +168,9 @@ class D3Q27(StandardStencil):
         # (Eq2.8) Singh et al. (2013), Communications in Computational Physics. 2013;13(3):603-613.
         self.energy_based_weights = {
             0: ((1 - theta) ** 3),
-            1: (sp.Rational(theta, 2) * (1 - theta) ** 2),
-            2: ((1 - theta) * sp.Rational(theta, 2) ** 2),
-            3: (sp.Rational(theta, 2) ** 3),
+            1: ((theta / sp.S(2)) * (1 - theta) ** 2),
+            2: ((1 - theta) * (theta / sp.S(2)) ** 2),
+            3: ((theta / sp.S(2)) ** 3),
         }
         super().__init__(velocities, ordering, "D3Q27", theta)
 
@@ -232,8 +232,8 @@ class D3Q19(StandardStencil):
         # at \theta \neq 1/3 (3) is not satisfied
         self.energy_based_weights = {
             0: (1 - 3 * theta + 3 * theta**2),
-            1: (sp.Rational(theta, 2) * (1 - 2 * theta)),
-            2: sp.Rational(theta**2, 4),
+            1: ((theta / sp.S(2)) * (1 - 2 * theta)),
+            2: ((theta / sp.S(2)) ** 2),
         }
         super().__init__(velocities, ordering, "D3Q19", theta)
 
@@ -284,7 +284,7 @@ class D3Q15(StandardStencil):
         # at \theta \neq 1/3 (3) is not satisfied
         self.energy_based_weights = {
             0: (1 - theta) * (1 - 2 * theta),
-            1: sp.Rational(theta, 2) * (1 - theta),
+            1: (theta / sp.S(2)) * (1 - theta),
             3: sp.Rational(1, 8) * theta**2,
         }
         super().__init__(velocities, ordering, "D3Q15", theta)
