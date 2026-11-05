@@ -230,16 +230,21 @@ def simplify_assignments_list(
     subexpr_symbol: str = None,
     stencil: LBStencil = None,
     collect_variables: list[sp.Expr] = None,
+    product_equilibrium_assignments: bool = False,
 ) -> list[ps.Assignment]:
     gen = get_subexpr_symbol_generator(assignments, subexpr_symbol)
     ac = ps.AssignmentCollection([], assignments, subexpression_symbol_generator=gen)
-    ac = simplify_assignments_collection(
-        ac,
-        assignments_prefix,
-        subexpr_symbol,
-        stencil,
-        collect_variables,
-    )
+    subexpr_symbol = ac.subexpression_symbol_generator._symbol
+    if product_equilibrium_assignments:
+        ac = postprocess_assignments_collection(ac, subexpr_symbol)
+    else:
+        ac = simplify_assignments_collection(
+            ac,
+            assignments_prefix,
+            subexpr_symbol,
+            stencil,
+            collect_variables,
+        )
     return ac.all_assignments
 
 

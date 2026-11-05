@@ -179,11 +179,13 @@ class PopulationSpaceBase(AbstractLbMethod):
         # assignments list of the conserved quantity equations
         cq_eqs_assignments = cq_eqs.all_assignments
 
-        # equilibrium assignments (equilibrium populations are expanded first)
+        # equilibrium assignments
+        # (product form equilibria are left as-is while others are expanded)
+        feq_in_product_form = getattr(self.equilibrium, "product_form", False)
         eq_assignments = []
 
         eq_assignments += [
-            ps.Assignment(f_i, eq_i.expand())
+            ps.Assignment(f_i, eq_i if feq_in_product_form else eq_i.expand())
             for f_i, eq_i in zip(
                 self.feq_symbols, self._equilibrium.discrete_populations
             )
@@ -199,6 +201,7 @@ class PopulationSpaceBase(AbstractLbMethod):
                 assignments_prefix="f_eq_",
                 subexpr_symbol="eq_subexpr_",
                 stencil=self.stencil,
+                product_equilibrium_assignments=feq_in_product_form,
             )
             neq_assignments = simplify_assignments_list(
                 assignments=neq_assignments,
