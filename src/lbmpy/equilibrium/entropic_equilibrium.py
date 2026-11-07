@@ -15,6 +15,7 @@ class D2Q9GuidedEquilibrium(GenericDiscreteEquilibrium):
         self._rho = rho
         self._u = u
         self._theta = stencil.theta
+        self._order = 4
 
         pdfs = tuple([self.get_fi_eq(c) for c in stencil])
 
@@ -48,6 +49,10 @@ class D2Q9GuidedEquilibrium(GenericDiscreteEquilibrium):
     @property
     def product_form(self):
         return True
+
+    @property
+    def order(self):
+        return self._order
 
     def get_fi_eq(self, c):
         expr = sp.prod(
