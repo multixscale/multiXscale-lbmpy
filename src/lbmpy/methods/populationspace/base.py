@@ -10,7 +10,7 @@ from lbmpy.equilibrium import GenericDiscreteEquilibrium
 
 from lbmpy.forcemodels import AbstractForceModel
 
-from .simplifications import simplify_assignments_list
+from .simplifications import simplify_assignments_list, reorder_collision_rule
 
 
 class PopulationSpaceBase(AbstractLbMethod):
@@ -162,7 +162,10 @@ class PopulationSpaceBase(AbstractLbMethod):
         cq_eqs = self._cqc.equilibrium_input_equations_from_pdfs(
             self.pre_collision_pdf_symbols
         )
-        return self._derive_collision(cq_eqs=cq_eqs)
+        cr = self._derive_collision(cq_eqs=cq_eqs)
+        if self.simplify:
+            cr = reorder_collision_rule(cr)
+        return cr
 
     def _derive_collision(
         self,

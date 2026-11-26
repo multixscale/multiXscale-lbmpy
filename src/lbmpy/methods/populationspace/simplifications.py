@@ -309,3 +309,41 @@ def simplify_assignments_collection(
 
     ac = postprocess_assignments_collection(ac, subexpr_symbol)
     return ac
+
+
+def reorder_collision_rule(ac: ps.AssignmentCollection) -> ps.AssignmentCollection:
+    subexpr_syms_needed_per_main_assignment = [
+        set(ac.new_filtered([main_assignment_lhs]).subexpressions_dict)
+        for main_assignment_lhs in ac.main_assignments_dict
+    ]
+
+    subexpr_syms_needed_by_all_main_assignments = set.intersection(
+        *subexpr_syms_needed_per_main_assignment
+    )
+
+    syms_to_reorder = (
+        set.union(*subexpr_syms_needed_per_main_assignment)
+        - subexpr_syms_needed_by_all_main_assignments
+    )
+
+    common_subexprs = [
+        assignment
+        for assignment in ac.subexpressions
+        if assignment.lhs not in syms_to_reorder
+    ]
+
+    common_subexprs_syms = {assignment.lhs for assignment in common_subexprs}
+    mains = []
+    for main_assignment, subexpr_syms_needed in zip(
+        ac.main_assignments, subexpr_syms_needed_per_main_assignment
+    ):
+        missing_subexpr_syms = subexpr_syms_needed - common_subexprs_syms
+        mains += [
+            assignment
+            for assignment in ac.subexpressions
+            if assignment.lhs in missing_subexpr_syms
+        ]
+        mains.append(main_assignment)
+        common_subexprs_syms |= missing_subexpr_syms
+
+    return ac.copy(mains, common_subexprs)
