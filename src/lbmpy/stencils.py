@@ -58,8 +58,6 @@ class LBStencil:
             # the supplied stencil is a valid pre-defined stencil object
             return stencil
         elif isinstance(stencil, str | Stencil):
-            # predefined stencils are instantiated with fixed standard weights
-            # for thermal weights the corresponding classes must be directly instantiated
             try:
                 key = Stencil[stencil.upper()] if isinstance(stencil, str) else stencil
             except KeyError:
@@ -74,7 +72,17 @@ class LBStencil:
                     f"'{stencil}' is currently not implemented"
                 ) from None
 
-            return cls(ordering=ordering)
+            if not all(
+                variable is None
+                for variable in [theta0, weights, stencil_name, stencil_type]
+            ):
+                import warnings
+
+                warnings.warn(
+                    "Ignoring 'theta0/weights/stencil_name/stencil_type' arguments for predefined stencils",
+                    UserWarning,
+                )
+            return cls(ordering=ordering, temperature=temperature)
         elif isinstance(stencil, tuple):
             missing_args = [k for k, v in locals().items() if v is None]
             missing_args.remove("temperature")

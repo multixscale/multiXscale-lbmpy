@@ -102,7 +102,7 @@ class LBStencilBase:
             )
 
     def _check_valid_weights(self, weights):
-        if sum(weights).nsimplify() != sp.core.numbers.One():
+        if sum(weights).expand().nsimplify() != sp.core.numbers.One():
             raise ValueError("Invalid weights. Weights must add up to 1.")
 
     def weights_per_energy_level(self, velocities):
